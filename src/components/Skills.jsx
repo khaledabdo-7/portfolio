@@ -38,7 +38,7 @@ export default function Skills() {
                     </h3>
 
                     {isLearning && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-[#FCF1D0] text-[#010736] animate-pulse">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-[#FCF1D0] text-[#010736] md:animate-pulse">
                         <Sparkles className="w-3 h-3" />
                         <span>Currently Learning</span>
                       </span>

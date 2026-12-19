@@ -18,7 +18,7 @@ export default function SectionHeading({ badge, title, subtitle, align = 'center
     >
       {badge && (
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium tracking-wider uppercase bg-[#22396F]/40 border border-[#22396F] text-[#FCF1D0] mb-3">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FCF1D0] animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FCF1D0] md:animate-pulse" />
           {badge}
         </span>
       )}

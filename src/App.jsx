@@ -1,4 +1,5 @@
 import React from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import InteractiveBackground from './components/InteractiveBackground';
 import MouseSpotlight from './components/MouseSpotlight';
@@ -16,7 +17,8 @@ import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <div className="relative min-h-screen bg-[#010736] text-[#E2E8F0] overflow-x-hidden selection:bg-[#FCF1D0] selection:text-[#010736]">
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#010736] text-[#E2E8F0] overflow-x-hidden selection:bg-[#FCF1D0] selection:text-[#010736]">
       {/* Scroll Progress Bar at the very top */}
       <ScrollProgress />
 
@@ -61,6 +63,7 @@ export default function App() {
 
       {/* Footer */}
       <Footer />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

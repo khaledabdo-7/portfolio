@@ -74,7 +74,7 @@ export default function Navbar() {
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
             ? 'glass-nav py-3 shadow-[0_4px_30px_rgba(1,7,54,0.7)]'
-            : 'bg-[#010736]/70 backdrop-blur-sm py-5 border-b border-[#22396F]/30'
+            : 'bg-[#010736]/95 md:bg-[#010736]/70 md:backdrop-blur-sm py-5 border-b border-[#22396F]/30'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -157,7 +157,7 @@ export default function Navbar() {
             transition={{ duration: 0.2 }}
             className="fixed inset-x-0 top-[65px] z-30 p-4 lg:hidden"
           >
-            <div className="bg-[#0D1C42]/95 backdrop-blur-2xl border border-[#22396F] rounded-2xl p-6 shadow-2xl">
+            <div className="bg-[#0D1C42] md:bg-[#0D1C42]/95 md:backdrop-blur-2xl border border-[#22396F] rounded-2xl p-6 shadow-2xl">
               <div className="grid grid-cols-2 gap-2">
                 {navLinks.map((link) => {
                   const isActive = activeSection === link.href.replace('#', '');

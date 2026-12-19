@@ -35,5 +35,6 @@ export const personalInfo = {
     whatsappDisplay: "+20 106 766 7288",
     email: "dev.khaled.abdullah@gmail.com",
     emailMailto: "mailto:dev.khaled.abdullah@gmail.com",
+    emailGmailWeb: "https://mail.google.com/mail/?view=cm&fs=1&to=dev.khaled.abdullah@gmail.com",
   },
 };

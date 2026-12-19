@@ -27,14 +27,14 @@ export default function MouseSpotlight() {
 
     const handleMouseMove = (e) => {
       setPosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
+      setIsVisible((prev) => (prev ? prev : true));
     };
 
     const handleMouseLeave = () => {
       setIsVisible(false);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
@@ -44,7 +44,7 @@ export default function MouseSpotlight() {
         mediaQuery.removeEventListener('change', handleMediaChange);
       }
     };
-  }, [isVisible]);
+  }, []);
 
   if (isTouchDevice || !isVisible) {
     return null;

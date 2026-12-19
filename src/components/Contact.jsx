@@ -8,7 +8,6 @@ import {
   Send,
   CheckCircle2,
   Copy,
-  ExternalLink,
   MessageSquare,
 } from 'lucide-react';
 
@@ -114,72 +113,52 @@ export default function Contact() {
                 Feel free to reach out via WhatsApp, email, or LinkedIn.
               </p>
 
-              {/* Contact Cards */}
-              <div className="space-y-4">
+              {/* Contact Icon Channels */}
+              <div className="grid grid-cols-2 gap-4">
                 
-                {/* WhatsApp Link Card */}
-                <div className="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between group">
-                  <div className="flex items-center gap-4">
-                    <a
-                      href={personalInfo.socials.whatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-12 h-12 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 flex items-center justify-center text-[#25D366] hover:bg-[#25D366]/20 hover:border-[#25D366] hover:scale-110 transition-all cursor-pointer shadow-sm"
-                      title="Open WhatsApp Chat"
-                      aria-label="Open WhatsApp Chat"
-                    >
-                      <FaWhatsapp className="w-6 h-6" />
-                    </a>
-                    <div>
-                      <span className="text-xs font-mono text-[#94A3B8] block">WhatsApp Direct</span>
-                      <a
-                        href={personalInfo.socials.whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm sm:text-base font-mono font-bold text-white group-hover:text-[#FCF1D0] transition-colors flex items-center gap-1.5"
-                      >
-                        <span>{personalInfo.socials.whatsappDisplay}</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-[#FCF1D0]" />
-                      </a>
-                    </div>
-                  </div>
+                {/* WhatsApp Icon + Copy */}
+                <div className="glass-card rounded-2xl p-4 flex items-center justify-center gap-3 group">
+                  <a
+                    href={personalInfo.socials.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-16 h-16 rounded-2xl bg-[#25D366]/10 border border-[#25D366]/30 flex items-center justify-center text-[#25D366] hover:bg-[#25D366]/20 hover:border-[#25D366] hover:scale-105 transition-all cursor-pointer shadow-sm shrink-0"
+                    title="Open WhatsApp Chat"
+                    aria-label="Open WhatsApp Chat"
+                  >
+                    <FaWhatsapp className="w-8 h-8" />
+                  </a>
 
                   <button
+                    type="button"
                     onClick={() => handleCopy(personalInfo.socials.whatsappDisplay, 'phone')}
-                    className="p-2 rounded-lg bg-[#010736] border border-[#22396F] text-[#94A3B8] hover:text-[#FCF1D0] hover:border-[#FCF1D0] transition-colors cursor-pointer"
-                    title="Copy Phone Number"
+                    className="p-2.5 rounded-xl bg-[#010736] border border-[#22396F] text-[#94A3B8] hover:text-[#FCF1D0] hover:border-[#FCF1D0] transition-colors cursor-pointer shrink-0"
+                    title={copiedPhone ? 'Copied!' : 'Copy Phone Number'}
+                    aria-label="Copy Phone Number"
                   >
                     {copiedPhone ? <CheckCircle2 className="w-4 h-4 text-[#10B981]" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
 
-                {/* Gmail Link Card */}
-                <div className="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between group">
-                  <div className="flex items-center gap-4">
-                    <a
-                      href={personalInfo.socials.emailMailto}
-                      className="w-12 h-12 rounded-xl bg-[#EA4335]/10 border border-[#EA4335]/30 flex items-center justify-center text-[#EA4335] hover:bg-[#EA4335]/20 hover:border-[#EA4335] hover:scale-110 transition-all cursor-pointer shadow-sm"
-                      title="Send Direct Email"
-                      aria-label="Send Direct Email"
-                    >
-                      <SiGmail className="w-6 h-6" />
-                    </a>
-                    <div>
-                      <span className="text-xs font-mono text-[#94A3B8] block">Direct Email</span>
-                      <a
-                        href={personalInfo.socials.emailMailto}
-                        className="text-sm sm:text-base font-mono font-bold text-white group-hover:text-[#FCF1D0] transition-colors flex items-center gap-1.5"
-                      >
-                        <span>{personalInfo.socials.email}</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-[#FCF1D0]" />
-                      </a>
-                    </div>
-                  </div>
+                {/* Gmail Icon + Copy */}
+                <div className="glass-card rounded-2xl p-4 flex items-center justify-center gap-3 group">
+                  <a
+                    href={personalInfo.socials.emailGmailWeb}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-16 h-16 rounded-2xl bg-[#EA4335]/10 border border-[#EA4335]/30 flex items-center justify-center text-[#EA4335] hover:bg-[#EA4335]/20 hover:border-[#EA4335] hover:scale-105 transition-all cursor-pointer shadow-sm shrink-0"
+                    title="Compose Email in Gmail"
+                    aria-label="Compose Email in Gmail"
+                  >
+                    <SiGmail className="w-8 h-8" />
+                  </a>
 
                   <button
+                    type="button"
                     onClick={() => handleCopy(personalInfo.socials.email, 'email')}
-                    className="p-2 rounded-lg bg-[#010736] border border-[#22396F] text-[#94A3B8] hover:text-[#FCF1D0] hover:border-[#FCF1D0] transition-colors cursor-pointer"
-                    title="Copy Email Address"
+                    className="p-2.5 rounded-xl bg-[#010736] border border-[#22396F] text-[#94A3B8] hover:text-[#FCF1D0] hover:border-[#FCF1D0] transition-colors cursor-pointer shrink-0"
+                    title={copiedEmail ? 'Copied!' : 'Copy Email Address'}
+                    aria-label="Copy Email Address"
                   >
                     {copiedEmail ? <CheckCircle2 className="w-4 h-4 text-[#10B981]" /> : <Copy className="w-4 h-4" />}
                   </button>

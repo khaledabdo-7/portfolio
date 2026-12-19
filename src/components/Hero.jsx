@@ -31,7 +31,7 @@ export default function Hero() {
             {/* Availability Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1C42] border border-[#22396F] text-[#FCF1D0] text-xs font-mono mb-6 shadow-sm">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
+                <span className="hidden md:inline-flex animate-ping absolute h-full w-full rounded-full bg-[#10B981] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]" />
               </span>
               <span>Available for Full-Stack & Backend Roles</span>
@@ -121,10 +121,12 @@ export default function Hero() {
                 </a>
 
                 <a
-                  href={personalInfo.socials.emailMailto}
+                  href={personalInfo.socials.emailGmailWeb}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-11 h-11 rounded-xl bg-[#0D1C42] border border-[#22396F] flex items-center justify-center text-[#E2E8F0] hover:text-[#EA4335] hover:border-[#EA4335] hover:shadow-[0_0_15px_rgba(234,67,53,0.25)] transition-all duration-300"
-                  aria-label="Send Email to Khaled"
-                  title="Email"
+                  aria-label="Send Email to Khaled on Gmail"
+                  title="Gmail"
                 >
                   <SiGmail className="w-4 h-4" />
                 </a>
@@ -140,8 +142,8 @@ export default function Hero() {
             className="lg:col-span-5 flex justify-center items-center"
           >
             <div className="relative group">
-              {/* Animated glowing backdrop ring */}
-              <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-[#FCF1D0]/30 via-[#22396F] to-[#FCF1D0]/20 blur-xl opacity-75 group-hover:opacity-100 transition duration-700 group-hover:duration-300 animate-pulse-subtle" />
+              {/* Animated glowing backdrop ring (desktop only to save mobile GPU) */}
+              <div className="hidden md:block absolute -inset-1 rounded-3xl bg-gradient-to-tr from-[#FCF1D0]/30 via-[#22396F] to-[#FCF1D0]/20 blur-xl opacity-75 group-hover:opacity-100 transition duration-700 group-hover:duration-300 animate-pulse-subtle" />
               
               {/* Outer stylish container */}
               <div className="relative w-72 h-80 sm:w-80 sm:h-96 rounded-2xl bg-[#0D1C42] border-2 border-[#22396F] p-3 shadow-2xl overflow-hidden flex flex-col items-center justify-center group-hover:border-[#FCF1D0] transition-colors duration-500">
@@ -157,6 +159,7 @@ export default function Hero() {
                   <img
                     src={imgError ? personalInfo.photoFallback : personalInfo.photo}
                     alt={personalInfo.name}
+                    decoding="async"
                     onError={() => setImgError(true)}
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
@@ -165,7 +168,7 @@ export default function Hero() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#010736] via-transparent to-transparent opacity-80" />
                   
                   {/* Name banner overlay */}
-                  <div className="absolute bottom-3 inset-x-3 text-center bg-[#0D1C42]/85 backdrop-blur-md py-2 px-3 rounded-lg border border-[#22396F]">
+                  <div className="absolute bottom-3 inset-x-3 text-center bg-[#0D1C42]/95 md:bg-[#0D1C42]/85 md:backdrop-blur-md py-2 px-3 rounded-lg border border-[#22396F]">
                     <p className="font-display font-bold text-sm text-[#FCF1D0]">
                       {personalInfo.name}
                     </p>
@@ -176,15 +179,11 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Floating tech badge */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -bottom-4 -left-4 px-3.5 py-2 rounded-xl bg-[#0D1C42] border border-[#22396F] shadow-lg flex items-center gap-2"
-              >
+              {/* Floating tech badge (animated on desktop only) */}
+              <div className="absolute -bottom-4 -left-4 px-3.5 py-2 rounded-xl bg-[#0D1C42] border border-[#22396F] shadow-lg flex items-center gap-2 md:animate-float-slow">
                 <Sparkles className="w-4 h-4 text-[#FCF1D0]" />
                 <span className="text-xs font-mono font-semibold text-white">Clean Architecture</span>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
 
@@ -198,7 +197,7 @@ export default function Hero() {
             aria-label="Scroll to About section"
           >
             <span className="text-xs font-mono uppercase tracking-widest">Explore</span>
-            <ArrowDown className="w-4 h-4 animate-bounce text-[#FCF1D0]" />
+            <ArrowDown className="w-4 h-4 md:animate-bounce text-[#FCF1D0]" />
           </button>
         </div>
       </div>
